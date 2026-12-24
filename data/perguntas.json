@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "pergunta": "Ho, Ho, Ho! A primeira pista está onde as luzinhas piscam e uma estrela brilha lá no alto! Procure bem entre os galhos verdinhos o papel secreto com o primeiro código.",
+    "resposta": "2512",
+    "dica": "Olhe de pertinho nos galhos da Árvore de Natal!",
+    "local": "Pendurado atrás de uma bola na árvore de Natal"
+  },
+  {
+    "id": 2,
+    "pergunta": "As renas sentiram um cheirinho delicioso vindo do lugar mais geladinho da cozinha! O Grinch passou por lá procurando um lanchinho e deixou uma palavra mágica escondida.",
+    "resposta": "ESTRELA",
+    "dica": "Procure na porta ou dentro da geladeira!",
+    "local": "Preso com ímã ou dentro da geladeira"
+  },
+  {
+    "id": 3,
+    "pergunta": "Os duendes encontraram pegadas verdes perto de um lugar mais fofinho de sentar. O que está escondido por lá?",
+    "resposta": "RENA",
+    "dica": "Levante as almofadas do sofá com cuidado!",
+    "local": "Embaixo da almofada central do sofá"
+  },
+  {
+    "id": 4,
+    "pergunta": "O Grinch deu uma risadinha sapeca e escondeu um número secreto bem pertinho dos seus sonhos!",
+    "resposta": "1045",
+    "dica": "Olhe embaixo do seu travesseiro ou na sua cama!",
+    "local": "Embaixo do travesseiro da Ana Clara"
+  },
+  {
+    "id": 5,
+    "pergunta": "Quando você quer pintar a carinha antes de sair de casa, para onde você olha? O Grinch fez uma careta lá na frente e colou uma palavra secreta!",
+    "resposta": "NEVE",
+    "dica": "Procure perto do espelho!",
+    "local": "Colado no cantinho do espelho do banheiro"
+  },
+  {
+    "id": 6,
+    "pergunta": "Os duendes ouviram um barulhinho vindo de onde ficam guardados pisantes. Ache o papel escondido lá!",
+    "resposta": "3308",
+    "dica": "Dê uma espiada na sapateira ou dentro de um tênis!",
+    "local": "Dentro da Crocks da Ana Clara"
+  },
+  {
+    "id": 7,
+    "pergunta": "Esta mais perto da sua mão e do seu ouvido do que vc pensa. ",
+    "resposta": "TRENO",
+    "dica": "No aparelho que vc usa para se divertir e comunicar",
+    "local": "Dentro da capa do celular de Ana Clara"
+  },
+  {
+    "id": 8,
+    "pergunta": "O Grinch é esperto e vc tb tem que ser. A próxima resposta é o resultado da fatorial da sua idade.",
+    "resposta": "6227020800",
+    "dica": "Use uma calculadora para multiplicar",
+    "local": "Não tem local."
+  },
+  {
+    "id": 9,
+    "pergunta": "Tenho quatro pernas, mas nunca dei um passo; sustento banquetes inteiros sem sentir cansaço. O Grinch se escondeu no meu lado mais sombrio: procure onde ninguém olha enquanto come e encontre a palavra-chave!",
+    "resposta": "SINO",
+    "dica": "Pense no móvel onde a família se reúne para a ceia e olhe por baixo dele ou das cadeiras!",
+    "local": "Colado com fita embaixo da cadeira da mesa de jantar"
+  },
+  {
+    "id": 10,
+    "pergunta": "Desafio de Ciências do Grinch! Os pinheiros de Natal adoram a luz do sol para fazer fotossíntese. Qual é o nome do gás que as plantas liberam no ar e que nós precisamos respirar para viver?",
+    "resposta": "OXIGENIO",
+    "dica": "Começa com a letra O e está presente no ar que entra nos nossos pulmões!",
+    "local": "Não tem local."
+  },
+  {
+    "id": 11,
+    "pergunta": "Guardo dezenas de peles que não pertencem a nenhum animal, tenho portas que não levam a nenhum corredor e protejo quem mora aqui dentro contra o frio. O Grinch escondeu um código numérico no bolso de uma dessas armaduras!",
+    "resposta": "4891",
+    "dica": "Pense no móvel com portas onde ficam suas roupas e procure nos bolsos dos casacos!",
+    "local": "No bolso de um casaco no guarda-roupa"
+  },
+  {
+    "id": 12,
+    "pergunta": "Sou feita de areia transformada pelo fogo: deixo o dia entrar, mas barro o vento. Atrás do meu véu de tecido que dança com a brisa, o Grinch escondeu uma palavra-chave olhando para fora!",
+    "resposta": "DUENDE",
+    "dica": "Vidro é feito de areia aquecida! Procure atrás da cortina da janela da sala.",
+    "local": "Atrás da cortina da janela da sala"
+  },
+  {
+    "id": 13,
+    "pergunta": "Desafio de Matemática do Grinch! Calcule passo a passo: pegue o quadrado da sua idade (13²), subtraia o dia do Natal (25), divida o resultado por 4 e, no final, some o triplo da sua idade. Qual número exato você descobre?",
+    "resposta": "75",
+    "dica": "Faça um passo de cada vez: 13 × 13, tire 25, divida esse resultado por 4 e depois some (3 × 13)!",
+    "local": "Não tem local."
+  },
+  {
+    "id": 14,
+    "pergunta": "Tenho dezenas de botões, mas não fecho nenhuma camisa; mando em cores, vozes e mundos inteiros à distância sem nunca sair da sala. O Grinch escondeu o penúltimo código bem embaixo do meu corpo silencioso!",
+    "resposta": "9904",
+    "dica": "Qual objeto da sala tem vários botões e comanda a televisão à distância? Olhe embaixo dele!",
+    "local": "Embaixo do controle remoto no rack da TV"
+  },
+  {
+    "id": 15,
+    "pergunta": "Desafio Final do Grinch! Eu engulo manchas e devolvo perfume, crio um furacão particular dentro de uma barriga de aço e só paro de girar quando tudo brilha de novo. A última palavra secreta está bem no meu topo!",
+    "resposta": "NATAL",
+    "dica": "Qual eletrodoméstico gira sem parar para deixar as roupas limpas e cheirosas? Olhe em cima da tampa!",
+    "local": "Em cima da tampa da máquina de lavar"
+  }
+]

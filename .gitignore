@@ -1,0 +1,13 @@
+# Credenciais e scripts de acesso ao servidor
+oci-blackstar-tst.bash
+*.key
+*.pem
+.env
+.env.*
+
+# Arquivos do sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

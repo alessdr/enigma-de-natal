@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071912">
+  <meta name="description" content="Enigma de Natal especial para Ana Clara: siga as pistas do Papai Noel, das Renas e dos Duendes, encontre os códigos e palavras-chave escondidos e descubra onde o Grinch escondeu os presentes!">
+  <title>Enigma de Natal da Ana Clara ✨ O Mistério dos Presentes</title>
+
+  <!-- Google Fonts com fallback elegante para funcionar bem mesmo offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Inline SVG Favicon natalino -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b291e'/%3E%3Cpolygon points='32,6 12,48 52,48' fill='%231b7a43'/%3E%3Crect x='28' y='48' width='8' height='10' fill='%237c4a21'/%3E%3Ccircle cx='32' cy='10' r='5' fill='%23ffd166'/%3E%3Ccircle cx='25' cy='30' r='3.5' fill='%23e63946'/%3E%3Ccircle cx='38' cy='36' r='3.5' fill='%23ffd166'/%3E%3Ccircle cx='30' cy='42' r='3' fill='%23e63946'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/styles.css?v=20261224-gate">
+</head>
+<body class="site-locked">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Camada decorativa de neve (controlável pelo usuário) -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cordão de luzinhas de Natal no topo -->
+  <div class="fairy-lights" aria-hidden="true">
+    <ul class="light-strand">
+      <li class="bulb bulb--red"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--green"></li>
+      <li class="bulb bulb--blue"></li>
+      <li class="bulb bulb--red"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--green"></li>
+      <li class="bulb bulb--blue"></li>
+      <li class="bulb bulb--red"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--green"></li>
+      <li class="bulb bulb--blue"></li>
+      <li class="bulb bulb--red"></li>
+      <li class="bulb bulb--gold"></li>
+      <li class="bulb bulb--green"></li>
+      <li class="bulb bulb--blue"></li>
+    </ul>
+  </div>
+
+  <!-- ======================================================================
+       TELA DE BLOQUEIO / CONTAGEM REGRESSIVA (até 25/12/2026 às 06:00)
+       ====================================================================== -->
+  <section id="countdown-gate" class="countdown-gate" aria-labelledby="gate-title">
+    <div class="gate-backdrop" aria-hidden="true">
+      <img
+        src="assets/images/enfeites.jpg"
+        alt=""
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        class="gate-bg-image"
+      >
+      <div class="gate-overlay"></div>
+      <canvas id="gate-sparkle-canvas" class="gate-sparkle-canvas"></canvas>
+    </div>
+
+    <div class="gate-floaters" aria-hidden="true">
+      <span class="gate-floater gate-floater--1">🎄</span>
+      <span class="gate-floater gate-floater--2">⭐</span>
+      <span class="gate-floater gate-floater--3">❄️</span>
+      <span class="gate-floater gate-floater--4">🔔</span>
+      <span class="gate-floater gate-floater--5">🎁</span>
+      <span class="gate-floater gate-floater--6">✨</span>
+    </div>
+
+    <div class="gate-top-controls">
+      <button type="button" id="gate-toggle-motion" class="control-pill">
+        <span aria-hidden="true">❄️</span>
+        <span class="control-label">Pausar animações</span>
+      </button>
+    </div>
+
+    <div class="container gate-content">
+      <div class="gate-wreath" aria-hidden="true">
+        <div class="gate-wreath-ring"></div>
+        <img
+          src="assets/images/papai-noel.jpg"
+          alt=""
+          width="1152"
+          height="864"
+          class="gate-santa-photo"
+        >
+        <span class="gate-lock-badge">🔒</span>
+      </div>
+
+      <p class="gate-ribbon">
+        <span aria-hidden="true">🎅</span>
+        <span>Oficina Secreta do Polo Norte • Acesso Bloqueado</span>
+        <span aria-hidden="true">✨</span>
+      </p>
+
+      <h1 id="gate-title" class="gate-title">
+        Segura a ansiedade, <span class="highlight-name">Ana Clara</span>!
+      </h1>
+
+      <p id="gate-subtitle" class="gate-subtitle">
+        O Papai Noel, as Renas e os Duendes ainda estão preparando o seu
+        <strong>Enigma de Natal</strong>! A brincadeira será liberada automaticamente quando o
+        relógio zerar:
+      </p>
+
+      <!-- Relógio de Contagem Regressiva -->
+      <div id="countdown-grid" class="countdown-grid" role="timer" aria-live="off" aria-label="Tempo restante para liberar o Enigma de Natal">
+        <div class="countdown-box">
+          <span id="cd-days" class="countdown-value">00</span>
+          <span class="countdown-unit">Dias</span>
+        </div>
+        <div class="countdown-box">
+          <span id="cd-hours" class="countdown-value">00</span>
+          <span class="countdown-unit">Horas</span>
+        </div>
+        <div class="countdown-box">
+          <span id="cd-minutes" class="countdown-value">00</span>
+          <span class="countdown-unit">Minutos</span>
+        </div>
+        <div class="countdown-box countdown-box--accent">
+          <span id="cd-seconds" class="countdown-value">00</span>
+          <span class="countdown-unit">Segundos</span>
+        </div>
+      </div>
+
+      <p class="gate-release-pill">
+        <span aria-hidden="true">🎄</span>
+        <span>Liberação marcada para <strong id="gate-release-date">25/12/2026 às 06:00</strong></span>
+        <span aria-hidden="true">⏰</span>
+      </p>
+
+      <aside class="gate-grinch-note" aria-label="Recado do Grinch">
+        <img
+          src="assets/images/grinch.jpg"
+          alt="Grinch sorrindo travesso segurando presentes"
+          width="1152"
+          height="864"
+          class="gate-grinch-avatar"
+        >
+        <p>
+          <strong>💚 Grinch:</strong> “Hihihi! Ainda não está na hora, Ana Clara! Vá dormir bem
+          bonito e volte no dia de Natal às 6h da manhã... se tiver coragem!”
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Cabeçalho compacto e responsivo (oculto enquanto o site estiver bloqueado) -->
+  <header id="site-header" class="site-header" hidden>
+    <div class="container header-inner">
+      <button type="button" id="brand-home-btn" class="brand" aria-label="Enigma de Natal da Ana Clara - Voltar à página inicial">
+        <span class="brand-star" aria-hidden="true">★</span>
+        <span class="brand-text">Enigma de Natal</span>
+      </button>
+
+      <nav id="home-nav" class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#carta-noel">Carta do Noel</a></li>
+          <li><a href="#personagens">Personagens</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="toggle-motion" class="control-pill">
+          <span aria-hidden="true">❄️</span>
+          <span class="control-label">Pausar neve</span>
+        </button>
+        <button type="button" id="toggle-sound" class="control-pill">
+          <span aria-hidden="true">🔔</span>
+          <span class="control-label">Ativar sinos</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" hidden>
+    <!-- ====================================================================
+         VISÃO 1: PÁGINA INICIAL CHAMATIVA E DECORADA
+         ==================================================================== -->
+    <div id="home-view" class="home-view">
+      <!-- HERO -->
+      <section id="inicio" class="hero" aria-labelledby="hero-title">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img
+            src="assets/images/enfeites.jpg"
+            alt=""
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            class="hero-bg-image"
+          >
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-ribbon">
+            <span aria-hidden="true">🎄</span>
+            <span>Missão Especial do Polo Norte • Noite de Natal</span>
+            <span aria-hidden="true">✨</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            O Grande Enigma de Natal da <span class="highlight-name">Ana Clara</span>!
+          </h1>
+
+          <p class="hero-subtitle">
+            O Grinch escondeu os presentes que o Papai Noel deixou para você!
+            Siga as pistas, encontre os códigos e palavras-chave escondidos e desvende o mistério!
+          </p>
+
+          <!-- Vitrine rápida com todos os personagens já visíveis na abertura -->
+          <div class="hero-cast-strip" aria-label="Personagens do Enigma de Natal">
+            <a href="#card-papai-noel" class="cast-medallion">
+              <img src="assets/images/papai-noel.jpg" alt="Papai Noel com lanterna dourada e saco de presentes" width="1152" height="864">
+              <span>Papai Noel</span>
+            </a>
+            <a href="#card-grinch" class="cast-medallion cast-medallion--grinch">
+              <img src="assets/images/grinch.jpg" alt="Grinch travesso carregando uma pilha de presentes de Natal" width="1152" height="864">
+              <span>O Grinch</span>
+            </a>
+            <a href="#card-renas" class="cast-medallion">
+              <img src="assets/images/renas.jpg" alt="Duas renas mágicas do Papai Noel com nariz vermelho brilhante" width="1152" height="864">
+              <span>As Renas</span>
+            </a>
+            <a href="#card-duendes" class="cast-medallion">
+              <img src="assets/images/duendes.jpg" alt="Três duendes alegres na oficina olhando um mapa de pistas" width="1152" height="864">
+              <span>Os Duendes</span>
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-primary btn-glow btn-large" data-start-game>
+              <span aria-hidden="true">🎁</span>
+              <span class="start-game-label">Começar a Brincadeira!</span>
+            </button>
+            <a href="#carta-noel" class="btn-secondary">
+              <span aria-hidden="true">📜</span>
+              <span>Ler a Carta do Papai Noel</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARTA MÁGICA DO PAPAI NOEL PARA ANA CLARA -->
+      <section id="carta-noel" class="section letter-section" aria-labelledby="letter-heading">
+        <div class="container">
+          <div class="letter-wrapper">
+            <div class="letter-ornament letter-ornament--left" aria-hidden="true">🌿🔴🌿</div>
+            <div class="letter-ornament letter-ornament--right" aria-hidden="true">⭐🔔⭐</div>
+
+            <article class="santa-letter">
+              <header class="letter-header">
+                <p class="letter-stamp">Correio Oficial do Polo Norte ❄️</p>
+                <h2 id="letter-heading" class="letter-title">Uma Mensagem Especial para Ana Clara</h2>
+              </header>
+
+              <div class="letter-body">
+                <p class="letter-salutation">Querida <strong>Ana Clara</strong>,</p>
+
+                <p>
+                  Ho, Ho, Ho! <strong>É exatamente aqui que começa o seu Enigma de Natal!</strong>
+                  Nesta noite encantada, eu viajei pelos céus com as minhas renas mágicas para deixar
+                  os seus presentes de Natal bem bonitos esperando por você.
+                </p>
+
+                <p class="letter-alert">
+                  Mas aconteceu uma grande travessura! O danado do <strong>Grinch</strong> apareceu na
+                  ponta dos pés, deu uma risadinha sapeca e <strong>escondeu os presentes de Natal
+                  que o Papai Noel deixou para você!</strong>
+                </p>
+
+                <p>
+                  Não precisa se preocupar! As minhas <strong>renas</strong> iluminaram o caminho na neve
+                  e os meus <strong>duendes detetives</strong> deixaram uma trilha de pistas para você.
+                  Em cada lugar indicado, existe um <strong>papel escondido com um código numérico ou
+                  uma palavra-chave</strong>. Digite a resposta certa aqui no site para destravar a
+                  próxima pista e descobrir onde o Grinch escondeu os seus presentes!
+                </p>
+              </div>
+
+              <footer class="letter-footer">
+                <div class="letter-signature">
+                  <span>Com toda a magia do Natal,</span>
+                  <strong>Papai Noel, Renas e Duendes 🎅🦌🧝</strong>
+                </div>
+                <div class="wax-seal" aria-hidden="true">
+                  <span>PN</span>
+                </div>
+              </footer>
+
+              <div class="letter-cta">
+                <button type="button" class="btn-primary btn-glow btn-large" data-start-game>
+                  <span aria-hidden="true">🔎</span>
+                  <span class="start-game-label">Começar a Brincadeira!</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERIA DECORADA: PAPAI NOEL, GRINCH, RENAS, DUENDES E ENFEITES -->
+      <section id="personagens" class="section gallery-section" aria-labelledby="gallery-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Álbum Encantado do Polo Norte</p>
+            <h2 id="gallery-heading" class="section-title">
+              Conheça Quem Faz Parte do Enigma!
+            </h2>
+            <p class="section-desc">
+              Toque nos cartões abaixo para descobrir os recados secretos que cada personagem
+              deixou para você, Ana Clara!
+            </p>
+          </header>
+
+          <div class="characters-grid">
+            <!-- Papai Noel -->
+            <article id="card-papai-noel" class="character-card character-card--santa">
+              <figure class="card-media">
+                <img
+                  src="assets/images/papai-noel.jpg"
+                  alt="Papai Noel sorrindo com roupa vermelha de veludo, óculos dourados, segurando uma lanterna acesa e um saco cheio de presentes perto da árvore de Natal e da lareira"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+                <figcaption class="card-badge">🎅 Guardião dos Presentes</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>Papai Noel</h3>
+                <p class="character-quote">
+                  “Eu deixei presentes muito especiais para você, Ana Clara! Acredito que você vai
+                  encontrar todos os códigos rapidinho!”
+                </p>
+                <button type="button" class="card-action" data-character="papai-noel">
+                  Abrir recado do Papai Noel ✨
+                </button>
+              </div>
+            </article>
+
+            <!-- O Grinch -->
+            <article id="card-grinch" class="character-card character-card--grinch">
+              <figure class="card-media">
+                <img
+                  src="assets/images/grinch.jpg"
+                  alt="Grinch verde peludo com gorro de Papai Noel e cachecol vermelho, sorrindo de modo travesso enquanto anda na ponta dos pés pela neve carregando uma torre de presentes embrulhados"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+                <figcaption class="card-badge card-badge--grinch">💚 O Travesso do Natal</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>O Grinch</h3>
+                <p class="character-quote">
+                  “Hihihi! Eu escondi os presentes e os papeizinhos com códigos secretos! Duvido você
+                  achar todas as respostas, Ana Clara!”
+                </p>
+                <button type="button" class="card-action card-action--grinch" data-character="grinch">
+                  Ler bilhete do Grinch 👀
+                </button>
+              </div>
+            </article>
+
+            <!-- As Renas -->
+            <article id="card-renas" class="character-card character-card--reindeer">
+              <figure class="card-media">
+                <img
+                  src="assets/images/renas.jpg"
+                  alt="Duas renas fofas do Papai Noel na neve sob a aurora boreal, uma com o nariz vermelho brilhante e arreios vermelhos com sininhos dourados"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+                <figcaption class="card-badge">🦌 Guias do Trenó</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>As Renas Mágicas</h3>
+                <p class="character-quote">
+                  “O nariz brilhante do Rodolfo iluminou o caminho todinho! Nós vimos por onde o
+                  Grinch passou escondendo as pistas!”
+                </p>
+                <button type="button" class="card-action" data-character="renas">
+                  Ver segredo das Renas 🌟
+                </button>
+              </div>
+            </article>
+
+            <!-- Os Duendes -->
+            <article id="card-duendes" class="character-card character-card--elves">
+              <figure class="card-media">
+                <img
+                  src="assets/images/duendes.jpg"
+                  alt="Três duendes sorridentes vestidos de verde e vermelho na oficina de brinquedos, um examinando um mapa do tesouro com lupa enquanto os outros embrulham presentes"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+                <figcaption class="card-badge">🧝 Detetives da Oficina</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>Os Duendes Ajudantes</h3>
+                <p class="character-quote">
+                  “Com nossa lupa mágica e o mapa da oficina, anotamos dicas especiais! Se precisar
+                  de ajuda em alguma pista, é só chamar!”
+                </p>
+                <button type="button" class="card-action" data-character="duendes">
+                  Consultar os Duendes 🔍
+                </button>
+              </div>
+            </article>
+
+            <!-- Enfeites Natalinos -->
+            <article id="card-enfeites" class="character-card character-card--ornaments">
+              <figure class="card-media card-media--wide">
+                <img
+                  src="assets/images/enfeites.jpg"
+                  alt="Enfeites natalinos brilhantes: bolas vermelhas e douradas, estrelas reluzentes, ramos de pinheiro com neve, bengalas doces, frutinhas vermelhas, mini presentes e pisca-pisca dourado"
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                >
+                <figcaption class="card-badge">✨ Decoração Encantada</figcaption>
+              </figure>
+              <div class="card-body">
+                <h3>Enfeites Mágicos de Natal</h3>
+                <p class="character-quote">
+                  “Cada bola brilhante, estrelinha dourada, bengala doce e luzinha piscando guarda um
+                  pouquinho da magia que vai guiar Ana Clara até os presentes!”
+                </p>
+                <button type="button" class="card-action" data-character="enfeites">
+                  Descobrir a magia dos Enfeites 🎄
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="gallery-footer-cta">
+            <button type="button" class="btn-primary btn-glow btn-large" data-start-game>
+              <span aria-hidden="true">🎁</span>
+              <span class="start-game-label">Começar a Brincadeira!</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         VISÃO 2: MODO BRINCADEIRA (ENIGMA PASSO A PASSO — OTIMIZADO PARA MOBILE)
+         ==================================================================== -->
+    <section id="game-view" class="section game-view" aria-labelledby="game-heading" hidden>
+      <div class="container game-container">
+        <div class="game-topbar">
+          <button type="button" id="btn-back-home" class="btn-back">
+            <span aria-hidden="true">←</span>
+            <span>Capa</span>
+          </button>
+
+          <div class="game-topbar-right">
+            <button type="button" id="btn-pause-game" class="btn-pause" hidden>
+              <span aria-hidden="true">⏸️</span>
+              <span class="pause-btn-label">Pausar</span>
+            </button>
+            <span id="game-step-pill" class="step-pill">Pista 1 de 15</span>
+          </div>
+        </div>
+
+        <h1 id="game-heading" class="visually-hidden">Brincadeira do Enigma de Natal da Ana Clara</h1>
+
+        <!-- Estado de carregamento / erro de leitura do JSON -->
+        <div id="game-status-box" class="status-box" hidden></div>
+
+        <!-- Progresso do Trenó + Bolinhas das 15 Pistas -->
+        <div id="trail-progress-card" class="trail-progress-card" hidden>
+          <div class="trail-meta">
+            <span id="progress-text" class="progress-text">Pista 1 de 15</span>
+            <span id="progress-percent" class="progress-percent">0% concluído</span>
+          </div>
+
+          <!-- Barra visual com trenó deslizando + <progress> acessível -->
+          <div class="sleigh-track" aria-hidden="true">
+            <div id="sleigh-fill" class="sleigh-fill"></div>
+            <span id="sleigh-marker" class="sleigh-marker">🛷</span>
+          </div>
+          <progress id="enigma-progress" class="visually-hidden" value="0" max="15"></progress>
+
+          <ol id="trail-steps" class="trail-baubles" aria-label="Progresso das pistas do enigma"></ol>
+        </div>
+
+        <!-- Tela de Pausa (congela o cronômetro de 5 minutos dos Duendes) -->
+        <div id="pause-stage" class="pause-stage" hidden>
+          <div class="pause-icon" aria-hidden="true">⏸️❄️</div>
+          <h2 id="pause-title" class="pause-title" tabindex="-1">Brincadeira Pausada</h2>
+          <p class="pause-desc">
+            Pode descansar ou fazer uma pausa tranquila, Ana Clara! O relógio da ajuda dos Duendes
+            está pausado e só volta a contar quando você retomar.
+          </p>
+          <p id="pause-timer-status" class="pause-timer-status"></p>
+          <div class="pause-actions">
+            <button type="button" id="btn-resume-game" class="btn-primary btn-glow btn-large">
+              <span aria-hidden="true">▶️</span>
+              <span>Retomar Brincadeira</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cartão da Pista Atual (1 por vez) -->
+        <div id="clue-stage" class="clue-stage" hidden></div>
+
+        <!-- Tela de Vitória Final (Ato 1: Pegadinha do Grinch -> Ato 2: Surpresa do Papai) -->
+        <div id="victory-stage" class="victory-stage" hidden>
+          <!-- Camada de confetes e brilhos natalinos -->
+          <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+          <!-- Enfeites flutuantes de Natal -->
+          <div class="victory-floaters" aria-hidden="true">
+            <span class="floater floater--1">🎄</span>
+            <span class="floater floater--2">⭐</span>
+            <span class="floater floater--3">❄️</span>
+            <span class="floater floater--4">🔔</span>
+            <span class="floater floater--5">✨</span>
+            <span class="floater floater--6">🎁</span>
+          </div>
+
+          <div class="victory-inner">
+            <!-- ATO 1: Parabéns + Pegadinha do Grinch + Botão Chorar -->
+            <div id="victory-prank-act" class="victory-act">
+              <div class="victory-burst" aria-hidden="true">🎉🎄✨🌟🎅</div>
+              <p class="victory-eyebrow">Todas as 15 pistas desvendadas!</p>
+              <h2 id="victory-title" class="victory-title" tabindex="-1">
+                Parabéns, Ana Clara!
+              </h2>
+              <p class="victory-subtitle">
+                Você foi incrível e acertou TODAS as 15 questões do Enigma de Natal!
+              </p>
+
+              <div class="grinch-prank-box">
+                <img
+                  src="assets/images/grinch.jpg"
+                  alt="Grinch sorrindo de modo travesso segurando uma pilha de presentes de Natal"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  class="victory-photo victory-photo--grinch"
+                >
+                <div class="victory-message">
+                  <span class="grinch-tag">💚 Recado Oficial do Grinch</span>
+                  <p class="grinch-prank-headline">
+                    Hihihi! Parabéns por chegar até aqui... mas eu <strong>NÃO vou devolver o seu presente!</strong>
+                  </p>
+                  <p class="grinch-prank-text">
+                    Você <strong>não vai ganhar nada neste Natal!</strong> Hihihi! 😈🎄
+                  </p>
+                </div>
+              </div>
+
+              <div class="cry-action-wrap">
+                <button type="button" id="btn-cry" class="btn-cry btn-large">
+                  <span aria-hidden="true">😭</span>
+                  <span>Chorar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ATO 2: É brincadeira! O pai recuperou o presente do Grinch -->
+            <div id="victory-reveal-act" class="victory-act" hidden>
+              <div class="victory-burst victory-burst--hearts" aria-hidden="true">😂❤️🎁🤗🎄✨</div>
+              <p class="victory-eyebrow victory-eyebrow--love">Surpresa de Natal!</p>
+              <h2 id="reveal-title" class="victory-title" tabindex="-1">
+                É Brincadeira, Ana Clara! 😂❤️
+              </h2>
+              <p class="victory-subtitle">
+                Calma, pode enxugar as lágrimas e dar um sorrisão bem grandão!
+              </p>
+
+              <div class="victory-reveal-box">
+                <img
+                  src="assets/images/papai-noel.jpg"
+                  alt="Papai Noel sorrindo com um saco cheio de presentes de Natal"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                  class="victory-photo"
+                >
+                <div class="victory-message">
+                  <h3>Presente Resgatado! 🎁</h3>
+                  <p class="final-spot-text">
+                    O seu <strong>pai já recuperou o seu presente</strong> — ele pegou tudinho de
+                    volta das mãos do Grinch!
+                  </p>
+                  <p class="dad-hug-callout">
+                    🤗💋 <strong>Se ele ganhar um beijo bem gostoso e um abraço bem apertado agora,
+                    ele vai entregar o seu presente para você!</strong> 🎁❤️
+                  </p>
+                </div>
+              </div>
+
+              <div class="victory-actions">
+                <button type="button" id="btn-victory-home" class="btn-primary">
+                  🎄 Voltar para a Capa
+                </button>
+                <button type="button" id="btn-restart-victory" class="btn-secondary">
+                  🔄 Brincar Novamente
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Festivo -->
+  <footer id="site-footer" class="site-footer" hidden>
+    <div class="container footer-inner">
+      <p class="footer-greeting">
+        <span aria-hidden="true">🎄</span>
+        Feliz Natal, <strong>Ana Clara</strong>! Que a magia desta noite brilhe para sempre!
+        <span aria-hidden="true">✨</span>
+      </p>
+      <p class="footer-note">
+        Oficina Mágica do Polo Norte • Papai Noel, Renas, Duendes e até o Grinch desejam um Natal inesquecível!
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal nativo <dialog> para os recados secretos dos personagens -->
+  <dialog id="character-dialog" class="character-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <span id="dialog-badge" class="dialog-badge"></span>
+        <h1 id="dialog-title" class="dialog-title"></h1>
+      </header>
+      <div class="dialog-media">
+        <img id="dialog-image" src="" alt="" width="1152" height="864">
+      </div>
+      <div id="dialog-content" class="dialog-content"></div>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" value="close" class="btn-primary" autofocus>
+          Fechar recado ✨
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="js/config.js?v=20261224-gate"></script>
+  <script src="js/app.js?v=20261224-gate"></script>
+</body>
+</html>
